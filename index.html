@@ -1,0 +1,488 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Wedding of MUH Asri & Myra Hairunnisa</title>
+    
+    <!-- Hubungkan ke CSS Animasi AOS -->
+    <link rel="stylesheet" href="https://unpkg.com/aos@next/dist/aos.css" />
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Georgia', serif;
+        }
+
+        body {
+            /* Background Gambar Ilustrasi Kastil & Bunga Wisteria sesuai gambar contoh */
+            background: linear-gradient(rgba(255,255,255,0.4), rgba(255,255,255,0.4)), url('https://images.unsplash.com/photo-1522673607200-164d1b6ce486?q=80&w=1000') repeat;
+            background-size: cover;
+            background-attachment: fixed;
+            color: #333;
+            text-align: center;
+            overflow-x: hidden;
+        }
+
+        /* SECTION 1: COVER DEPAN (Gambar 1000213936.jpg) */
+        .cover-section {
+            height: 100vh;
+            width: 100%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            position: fixed;
+            top: 0;
+            left: 0;
+            z-index: 999;
+            background: linear-gradient(rgba(255,255,255,0.1), rgba(255,255,255,0.1)), url('https://images.unsplash.com/photo-1522673607200-164d1b6ce486?q=80&w=1200') no-repeat center center/cover;
+            /* Efek transisi halus saat dibuka */
+            transition: opacity 1s cubic-bezier(0.4, 0, 0.2, 1), transform 1.2s cubic-bezier(0.4, 0, 0.2, 1);
+            opacity: 1;
+            transform: scale(1);
+        }
+        .cover-buka-animasi {
+            opacity: 0;
+            transform: scale(1.1);
+            pointer-events: none; /* Mencegah tombol diklik dua kali saat transisi */
+        }
+        /* Animasi muncul untuk Konten Utama */
+        .main-content {
+            max-width: 450px;
+            margin: 0 auto;
+            background: transparent;
+            opacity: 0;
+            transform: translateY(40px);
+    t       ransition: opacity 1.5s ease 0.5s, transform 1.5s ease 0.5s; /* Delay sedikit agar cover menghilang dulu */
+        }  
+
+        .main-content.muncul {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .hidden { display: none; }
+        .cover-content {
+            background: rgba(255, 255, 255, 0.75);
+            padding: 60px 25px;
+            /* Bentuk kubah kastil transparan tengah */
+            border-radius: 180px 180px 0 0;
+            border: 2px solid rgba(255, 255, 255, 0.5);
+            width: 85%;
+            max-width: 400px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+        }
+
+        .cover-content p {
+            font-size: 0.9rem;
+            letter-spacing: 2px;
+            color: #555;
+        }
+
+        .cover-content h1 {
+            font-size: 2.2rem;
+            margin: 10px 0;
+            color: #2c3e50;
+            font-weight: normal;
+        }
+
+        .btn-buka {
+            padding: 10px 25px;
+            background-color: #34495e;
+            color: white;
+            border: none;
+            border-radius: 20px;
+            cursor: pointer;
+            font-size: 0.9rem;
+            margin-top: 15px;
+            transition: 0.3s;
+        }
+
+        .slide-up { transform: translateY(-100vh); }
+        .hidden { display: none; }
+
+        /* WADAH UTAMA KONTEN */
+        .main-content {
+            display: grid;
+            grid-template-columns: 1fr; /* Default untuk HP */
+            background: transparent;
+            opacity: 0;
+            transition: opacity 1s ease;
+        }
+
+        .main-content.muncul {
+            opacity: 1;
+        }
+
+        /* SISI KIRI: Foto Menetap / Sticky (Hanya aktif di Layar Desktop) */
+        .left-photo-side {
+            display: none;
+        }
+
+        /* SISI KANAN: Konten yang di-scroll */
+        .right-content-side {
+            width: 100%;
+            max-width: 450px;
+            margin: 0 auto;
+            padding-bottom: 50px;
+        }
+
+        /* Tampilan untuk Laptop / Desktop PC */
+            @media (min-width: 768px) {
+        .main-content {
+            grid-template-columns: 1.2fr 1fr; /* Membagi layar kiri dan kanan */
+            }
+        .left-photo-side {
+            display: block;
+            position: sticky;
+            top: 0;
+            height: 100vh;
+            background: url('https://images.unsplash.com/photo-1519741497674-611481863552?q=80&w=800') no-repeat center center;
+            background-size: cover;
+            }
+        }
+
+        /* SECTION KUTIPAN (Gambar 1000213939.jpg) */
+        .ayat-section {
+            background: rgba(255, 255, 255, 0.85);
+            padding: 50px 30px;
+            margin: 30px 15px;
+            border-radius: 150px 150px 150px 150px / 200px 200px 200px 200px;
+            border: 1px solid #e2e8f0;
+        }
+
+        .ayat-section h2 { font-size: 1.1rem; letter-spacing: 2px; margin-bottom: 15px; color: #444; }
+        .ayat-section p { font-size: 0.85rem; line-height: 1.8; color: #555; font-style: italic; }
+
+        /* KONTANER BIRU TUA GELAP (Gambar 1000213940.jpg & 1000213944.jpg) */
+        .navy-block {
+            background-color: #43556c; /* Warna biru sesuai gambar contoh */
+            color: #ffffff;
+            padding: 40px 20px;
+            margin: 40px 0;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+
+        .navy-block h2 { font-size: 1.2rem; letter-spacing: 2px; margin-bottom: 25px; color: #fff; }
+
+        /* BINGKAI FOTO UTAMA */
+        .main-wedding-img {
+            width: 100%;
+            height: auto;
+            border-radius: 25px;
+            object-fit: cover;
+            border: 4px solid #fff;
+            margin-bottom: 20px;
+        }
+
+        /* HITUNG MUNDUR DIGIT (Gambar 1000213940.jpg) */
+        #countdown {
+            display: flex;
+            justify-content: space-around;
+            margin: 30px 0;
+        }
+
+        #countdown div { font-size: 0.8rem; color: #e2e8f0; }
+        #countdown span { display: block; font-size: 1.8rem; font-weight: bold; color: #fff; margin-bottom: 5px; }
+
+        .btn-kalender {
+            background: transparent;
+            border: 1px solid #fff;
+            color: #fff;
+            padding: 8px 20px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            cursor: pointer;
+            letter-spacing: 1px;
+        }
+
+        /* SECTION MEMPELAI (Gambar 1000213941.jpg) */
+        .mempelai-section {
+            padding: 40px 20px;
+        }
+
+        .mempelai-section h2 { font-size: 1.5rem; font-weight: normal; margin-bottom: 5px; color: #444; }
+        .mempelai-section .sub-title { font-size: 0.85rem; color: #777; font-style: italic; margin-bottom: 40px; }
+
+        /* FOTO BULAT OVAL MEMPELAI */
+        .mempelai-frame {
+            width: 220px;
+            height: 290px;
+            border-radius: 110px; /* Bentuk lingkaran melonjong vertikal */
+            object-fit: cover;
+            border: 4px solid #fff;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.08);
+            margin-bottom: 20px;
+        }
+
+        .mempelai-box h3 { font-size: 1.6rem; font-family: 'Playfair Display', serif; font-weight: normal; color: #333; }
+        .mempelai-box .nama-lengkap { font-size: 1.1rem; font-weight: bold; margin: 10px 0 5px 0; color: #444; }
+        .mempelai-box .ortu { font-size: 0.8rem; color: #777; line-height: 1.5; padding: 0 20px; }
+
+        /* FOTO BENTUK KUBAH (Gambar 1000213944.jpg) */
+        .arch-frame {
+            width: 100%;
+            height: 380px;
+            border-radius: 200px 200px 0 0; /* Melengkung di atas saja berbentuk gerbang */
+            object-fit: cover;
+            border: 4px solid #fff;
+            margin-bottom: 20px;
+        }
+
+        /* SECTION ACARA MAPS (Gambar 1000213945.jpg) */
+        .acara-kubah-box {
+            background: rgba(255, 255, 255, 0.85);
+            padding: 60px 25px;
+            margin: 40px 15px;
+            border-radius: 200px 200px 200px 200px / 300px 300px 300px 300px;
+            border: 1px solid #e2e8f0;
+        }
+
+        .acara-group { margin-bottom: 40px; }
+        .acara-group h3 { font-size: 1.6rem; margin-bottom: 10px; color: #333; font-weight: normal; }
+        .acara-group p { font-size: 0.9rem; margin: 5px 0; color: #555; }
+
+        .btn-maps {
+            display: inline-block;
+            background-color: #43556c;
+            color: white;
+            padding: 8px 25px;
+            border-radius: 20px;
+            text-decoration: none;
+            font-size: 0.85rem;
+            margin-top: 10px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+        }
+
+        /* GALLERY GRID (Gambar 1000213946.jpg & 1000213947.jpg) */
+        .gallery-section { padding: 30px 15px; }
+        .gallery-section h2 { font-size: 1.5rem; font-weight: normal; margin-bottom: 5px; }
+        .gallery-section p { font-size: 0.85rem; color: #777; margin-bottom: 25px; }
+        
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 10px;
+        }
+        .gallery-grid img { width: 100%; height: 200px; object-fit: cover; border-radius: 15px; }
+        .gallery-grid img.wide { grid-column: span 2; height: 220px; }
+
+        /* GIFT BOX CARD (Gambar 1000213948.jpg) */
+        .gift-card {
+            background: rgba(255, 255, 255, 0.8);
+            border: 1px solid #e2e8f0;
+            padding: 40px 20px;
+            border-radius: 30px;
+            margin: 40px 15px;
+        }
+        .gift-card h3 { font-size: 1.5rem; margin-bottom: 10px; font-weight: normal; }
+        .gift-card p { font-size: 0.85rem; color: #666; line-height: 1.6; margin-bottom: 20px; }
+    </style>
+</head>
+<body>
+
+    <!-- ==========================================
+         1. COVER DEPAN (Gambar 1000213936.jpg)
+         ========================================== -->
+    <section id="cover" class="cover-section">
+        <div class="cover-content">
+            <p>The Wedding of</p>
+            <h1>Myra</h1>
+            <p style="font-size: 1.5rem; margin: 5px 0;">&</p>
+            <h1>Asri</h1>
+            <p style="margin-top: 15px; font-size: 0.85rem;" id="tanggal-cover">03 . 05 . 2027</p>
+            
+            <p style="margin-top: 30px; font-size: 0.8rem; color:#777;">Dear</p>
+            <!-- Penangkap Nama Otomatis -->
+            <h2 id="nama-tamu" style="font-size: 1.2rem; margin: 5px 0 20px 0; color:#333;">Nama Tamu</h2>
+            
+            <button class="btn-buka" onclick="bukaUndangan()">Buka Undangan</button>
+        </div>
+    </section>
+
+    <!-- KONTEN UTAMA SETELAH DIBUKA -->
+    <main id="konten-utama" class="hidden main-content">
+    
+    <!-- SISI KIRI: Foto Besar Menetap (Terlihat di PC/Laptop seperti di video) -->
+    <div class="left-photo-side"></div>
+
+    <!-- SISI KANAN: Alur Konten Undangan yang memantul dari Kanan-Kiri -->
+    <div class="right-content-side">
+        
+        <!-- Musik Latar Belakang -->
+        <audio id="bg-music" loop>
+            <source src="musik.mp3" type="audio/mpeg">
+        </audio>
+
+        <!-- 1. KUTIPAN AYAT (Muncul dari Kiri) -->
+        <section class="ayat-section" data-aos="fade-right">
+            <h2>QS. AR-RUM 21</h2>
+            <p>"Dan di antara tanda-tanda (kebesaran)-Nya ialah Dia menciptakan pasangan-pasangan untukmu dari jenismu sendiri, agar kamu cenderung dan merasa tenteram kepadanya, dan Dia menjadikan di antaramu rasa kasih dan sayang..."</p>
+        </section>
+
+        <!-- 2. COUNTDOWN & BANNER FOTO (Muncul dari Kanan) -->
+        <section class="navy-block" data-aos="fade-left">
+            <img src="Foto_Berdua.jpg" class="main-wedding-img" alt="Foto Bersama">
+            <h2>OUR SPECIAL DAY IS ALMOST HERE</h2>
+            <div id="countdown">
+                <div><span id="hari">0</span>Hari</div>
+                <div><span id="jam">0</span>Jam</div>
+                <div><span id="menit">0</span>Menit</div>
+                <div><span id="detik">0</span>Detik</div>
+            </div>
+            <button class="btn-kalender">📅 SIMPAN DI KALENDER</button>
+        </section>
+
+        <!-- 3. MEMPELAI WANITA (Muncul dari Kiri) -->
+        <section class="mempelai-section" data-aos="fade-right">
+            <div class="mempelai-box">
+                <img src="Myra.jpg" class="mempelai-frame" alt="Foto Myra">
+                <h3>Myra</h3>
+                <p class="nama-lengkap">Myra Hairunnisa, S.Pd</p>
+                <p class="ortu">Anak Pertama dari Ibu Astuti & Bapak Achmad</p>
+            </div>
+        </section>
+
+        <!-- 4. MEMPELAI PRIA (Muncul dari Kanan) -->
+        <section class="mempelai-section" data-aos="fade-left">
+            <div class="mempelai-box">
+                <img src="Asri.jpg" class="mempelai-frame" alt="Foto Asri">
+                <h3>Asri</h3>
+                <p class="nama-lengkap">Pratu Muh Asri Ikhwal</p>
+                <p class="ortu">Anak Ke-2 dari Ibu Erniati & Bapak Alm Ikhwal</p>
+            </div>
+        </section>
+
+        <!-- 5. STORY FOTO GERBANG (Muncul dari Kiri) -->
+        <section class="navy-block" data-aos="fade-right">
+            <img src="foto9.jpg" class="arch-frame" alt="Foto Prewedding">
+            <h2 style="margin-top: 10px; font-weight: normal;">Kisah Cinta</h2>
+	    <p style="font-size: 0.85rem; color:#e2e8f0; font-style:italic;">"Setiap langkah membawa kenangan indah."</p>
+        </section>
+
+        <!-- ==========================================
+             6. DETAIL ACARA OVAL (Gambar 1000213945.jpg)
+             ========================================== -->
+        <section class="acara-kubah-box" data-aos="fade-up">
+            <!-- Akad -->
+            <div class="acara-group">
+                <h3>Akad Nikah</h3>
+                <p>Senin, 03 Mei 2027</p>
+                <p>08:00 - 10:00 WIB</p>
+                <p style="font-weight: bold; margin-top: 10px;">Sporthall Denzipur 3/ATD </p>
+                <p style="font-size: 0.8rem; padding: 0 25px;">Jl. Pendidikan 2 No.36A Blok H, RT.6/RW.4, Cijantung, Kec. Ps. Rebo, Kota Jakarta Timur, Daerah Khusus Ibukota Jakarta 13770</p>
+                <a href="https://maps.app.goo.gl/7PisFPvPFrZeeuBF6" target="_blank" class="btn-maps">🗺️ Google Maps</a>
+            </div>
+
+            <hr style="border:0; border-top: 1px solid #ccc; margin: 30px 0;">
+
+            <!-- Resepsi -->
+            <div class="acara-group">
+                <h3>Resepsi</h3>
+                <p>Sabtu, 03 Mei 2027</p>
+                <p>11:00 - 14:00 WIB</p>
+                <p style="font-weight: bold; margin-top: 10px;">Sporthall Denzipur 3/ATD </p>
+                <p style="font-size: 0.8rem; padding: 0 25px;">Jl. Pendidikan 2 No.36A Blok H, RT.6/RW.4, Cijantung, Kec. Ps. Rebo, Kota Jakarta Timur, Daerah Khusus Ibukota Jakarta 13770</p>
+                <a href="https://maps.app.goo.gl/7PisFPvPFrZeeuBF6" target="_blank" class="btn-maps">🗺️ Google Maps</a>
+            </div>
+        </section>
+
+        <!-- ==========================================
+             7. OUR GALLERY GRID (Gambar 1000213946.jpg & 1000213947.jpg)
+             ========================================== -->
+        <section class="gallery-section" data-aos="fade-up">
+            <h2>Our Gallery</h2>
+            <p>Every love story is beautiful, but ours is my favorite.</p>
+            
+            <div class="gallery-grid">
+                <!-- Foto Lebar Atas -->
+                <img src="1.jpg" class="wide" alt="Gallery 1">
+                <!-- Grid Kotak-Kotak -->
+                <img src="0.jpg" alt="Gallery 2">
+                <img src="2.jpg" alt="Gallery 3">
+                <img src="3.jpg" alt="Gallery 4">
+                <img src="4.jpg" alt="Gallery 5">
+            </div>
+        </section>
+
+        <!-- ==========================================
+             8. WEDDING GIFT CARD (Gambar 1000213948.jpg)
+             ========================================== -->
+        <section class="gift-card" data-aos="fade-up">
+            <h3>Wedding Gift</h3>
+            <p>Doa restu anda merupakan karunia yang sangat berarti bagi kami. Jika memberi adalah ungkapan tanda kasih, anda dapat memberi kado secara cashless.</p>
+            <button class="btn-maps" style="background-color: #43556c;">Klik Disini</button>
+        </section>
+
+        <!-- Foto Penutup Footer -->
+        <img src="foto2.jpg" style="width:100%; height:auto; display:block;" alt="Footer Img">
+
+    </main>
+
+    <!-- LOGIKA PROGRAM (JAVASCRIPT) -->
+    <script src="https://unpkg.com/aos@next/dist/aos.js"></script>
+    <script>
+        // Inisialisasi Efek Animasi AOS
+        AOS.init({ duration: 1200, once: true });
+
+        // Fungsi Buka Undangan dengan Animasi Sinematik
+    function bukaUndangan() {
+        const cover = document.getElementById('cover');
+        const kontenUtama = document.getElementById('konten-utama');
+        const musik = document.getElementById('bg-music');
+
+        // 1. Jalankan animasi fade-out & scale pada cover
+            cover.classList.add('cover-buka-animasi');
+    
+        // 2. Munculkan struktur konten utama terlebih dahulu (masih transparan)
+            kontenUtama.classList.remove('hidden');
+    
+        // 3. Picu animasi fade-in naik ke atas untuk konten utama
+        setTimeout(() => {
+            kontenUtama.classList.add('muncul');
+        }, 50); // jeda sekejap agar browser membaca perubahan class
+
+        // 4. Putar musik latar belakang
+        if (musik) {
+            musik.play().catch(err => console.log("Autoplay musik tertahan sistem browser."));
+        }
+
+        // 5. Hapus elemen cover sepenuhnya dari memori setelah animasi selesai (1.2 detik)
+        setTimeout(() => {
+            cover.style.display = 'none';
+            }, 1200);
+        }
+
+        // Ambil Parameter Nama Tamu otomatis (?to=NamaTamu)
+        const urlParams = new URLSearchParams(window.location.search);
+        const namaPenerima = urlParams.get('to');
+        if (namaPenerima) {
+            document.getElementById('nama-tamu').innerText = namaPenerima;
+        }
+
+        // Logika Hitung Mundur Waktu Acara (13 Juni 2026)
+        const tanggalAcara = new Date("Mey 03, 2027 08:00:00").getTime();
+        const hitungMundur = setInterval(function() {
+            const tanggalAcara = new Date("Mey 03, 2027 08:00:00").getTime();
+            const selisih = tanggalAcara - sekarang;
+
+            const hari = Math.floor(selisih / (1000 * 60 * 60 * 24));
+            const jam = Math.floor((selisih % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+            const menit = Math.floor((selisih % (1000 * 60 * 60)) / (1000 * 60));
+            const detik = Math.floor((selisih % (1000 * 60)) / 1000);
+
+            document.getElementById("hari").innerHTML = hari;
+            document.getElementById("jam").innerHTML = jam;
+            document.getElementById("menit").innerHTML = menit;
+            document.getElementById("detik").innerHTML = detik;
+
+            if (selisih < 0) {
+                clearInterval(hitungMundur);
+                document.getElementById("countdown").innerHTML = "<p>Acara Sedang Berlangsung</p>";
+            }
+        }, 1000);
+    </script>
+</body>
+</html>
